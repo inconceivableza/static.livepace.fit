@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <title>LivePace 0.8.0-beta3 released</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="preload" as="style" href="/assets/built/screen.css?v=26ea89a066">
+    <link rel="preload" as="script" href="/assets/built/source.js?v=26ea89a066">
+    
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-roman.woff2?v=26ea89a066" crossorigin="anonymous">
+<style>
+    @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: optional;
+        src: url(/assets/fonts/inter-roman.woff2?v=26ea89a066) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+</style>
+
+    <link rel="stylesheet" type="text/css" href="/assets/built/screen.css?v=26ea89a066">
+
+    <style>
+        :root {
+            --background-color: #ffffff
+        }
+    </style>
+
+    <script>
+        /* The script for calculating the color contrast has been taken from
+        https://gomakethings.com/dynamically-changing-the-text-color-based-on-background-color-contrast-with-vanilla-js/ */
+        var accentColor = getComputedStyle(document.documentElement).getPropertyValue('--background-color');
+        accentColor = accentColor.trim().slice(1);
+
+        if (accentColor.length === 3) {
+            accentColor = accentColor[0] + accentColor[0] + accentColor[1] + accentColor[1] + accentColor[2] + accentColor[2];
+        }
+
+        var r = parseInt(accentColor.substr(0, 2), 16);
+        var g = parseInt(accentColor.substr(2, 2), 16);
+        var b = parseInt(accentColor.substr(4, 2), 16);
+        var yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
+        var textColor = (yiq >= 128) ? 'dark' : 'light';
+
+        document.documentElement.className = `has-${textColor}-text`;
+    </script>
+
+    <link rel="icon" href="/content/images/size/w256h256/2026/02/3d-icon-60x60-1.png" type="image/png">
+    <link rel="canonical" href="https://livepace.fit/livepace-0-8-0-beta3-released/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="LivePace">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="LivePace 0.8.0-beta3 released">
+    <meta property="og:description" content="Your phone now predicts when you will most likely reach each checkpoint and the finish, with a likely range, and shares that prediction with your followers, the leaderboard and your watch. You can also plan your pace in segments along the course, adjusted for hills.
+
+If you go back to">
+    <meta property="og:url" content="https://livepace.fit/livepace-0-8-0-beta3-released/">
+    <meta property="og:image" content="https://livepace.fit/content/images/2026/02/runners-of-the-indianapolis-mini-marathon-run-through-e7ba9e-1024.jpg">
+    <meta property="article:published_time" content="2026-11-30T13:50:56.000Z">
+    <meta property="article:modified_time" content="2026-11-30T13:50:56.000Z">
+    <meta property="article:publisher" content="https://www.facebook.com/ghost">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="LivePace 0.8.0-beta3 released">
+    <meta name="twitter:description" content="Your phone now predicts when you will most likely reach each checkpoint and the finish, with a likely range, and shares that prediction with your followers, the leaderboard and your watch. You can also plan your pace in segments along the course, adjusted for hills.
+
+If you go back to">
+    <meta name="twitter:url" content="https://livepace.fit/livepace-0-8-0-beta3-released/">
+    <meta name="twitter:image" content="https://livepace.fit/content/images/2026/02/runners-of-the-indianapolis-mini-marathon-run-through-e7ba9e-1024.jpg">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="David Fraser">
+    <meta name="twitter:site" content="@ghost">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="683">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "LivePace",
+        "url": "/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "/content/images/2026/02/ghost-logo-header-3.png"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "David Fraser",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://www.gravatar.com/avatar/1e2e37e187b18b008b8de9bb59081042?s=250&r=x&d=mp",
+            "width": 250,
+            "height": 250
+        },
+        "url": "/author/david/",
+        "sameAs": []
+    },
+    "headline": "LivePace 0.8.0-beta3 released",
+    "url": "/livepace-0-8-0-beta3-released/",
+    "datePublished": "2026-11-30T13:50:56.000Z",
+    "dateModified": "2026-11-30T13:50:56.000Z",
+    "description": "Your phone now predicts when you will most likely reach each checkpoint and the finish, with a likely range, and shares that prediction with your followers, the leaderboard and your watch. You can also plan your pace in segments along the course, adjusted for hills.\n\nIf you go back to 0.8.0-beta2, a run with pace segments is predicted at its overall pace range and shows no pace at its checkpoints. Saving it in the run editor there removes its segments.\n\n\nPredictions\n\n * Predicted times come with",
+    "mainEntityOfPage": "https://livepace.fit/livepace-0-8-0-beta3-released/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 5.130">
+    <link rel="alternate" type="application/rss+xml" title="LivePace" href="https://livepace.fit/rss/">
+    
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="e3f9893ddb014104bd33d8d815" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=26ea89a066"></script><style>:root {--ghost-accent-color: #f0a030;}</style>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=26ea89a066">
+
+</head>
+<body class="post-template has-sans-title has-sans-body">
+
+<div class="gh-viewport">
+    
+    <header id="gh-navigation" class="gh-navigation is-middle-logo gh-outer">
+    <div class="gh-navigation-inner gh-inner">
+
+        <div class="gh-navigation-brand">
+            <a class="gh-navigation-logo is-title" href="/">
+                    <img src="/content/images/2026/02/ghost-logo-header-3.png" alt="LivePace">
+            </a>
+            <button class="gh-search gh-icon-button" aria-label="Search this site" data-ghost-search>
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>            <button class="gh-burger gh-icon-button" aria-label="Menu">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"></path></svg>                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"></path></svg>            </button>
+        </div>
+
+        <nav class="gh-navigation-menu">
+            <ul class="nav">
+    <li class="nav-home"><a href="/">Home</a></li>
+    <li class="nav-about"><a href="/about/">About</a></li>
+    <li class="nav-android"><a href="https://play.google.com/store/apps/details?id=fit.livepace&ref=livepace.fit">Android</a></li>
+    <li class="nav-ios"><a href="https://testflight.apple.com/join/JBcRRaeJ?ref=livepace.fit">iOS</a></li>
+    <li class="nav-garmin"><a href="https://apps.garmin.com/apps/6a9db674-0562-402d-9d7f-bba3e24a51a5">Garmin</a></li>
+    <li class="nav-web"><a href="https://live.livepace.fit/">Web</a></li>
+</ul>
+
+        </nav>
+
+        <div class="gh-navigation-actions">
+                    <button class="gh-search gh-icon-button" aria-label="Search this site" data-ghost-search>
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>        </div>
+
+    </div>
+</header>
+
+    
+
+<main class="gh-main">
+
+    <article class="gh-article post no-image">
+
+        <header class="gh-article-header gh-canvas">
+
+            <span>
+            </span>
+            <h1 class="gh-article-title is-title">LivePace 0.8.0-beta3 released</h1>
+
+            <div class="gh-article-meta">
+                <div class="gh-article-author-image instapaper_ignore">
+                            <a href="/author/david/">
+                                <img class="author-profile-image" src="https://www.gravatar.com/avatar/1e2e37e187b18b008b8de9bb59081042?s&#x3D;250&amp;r&#x3D;x&amp;d&#x3D;mp" alt="David Fraser">
+                            </a>
+                </div>
+                <div class="gh-article-meta-wrapper">
+                    <h4 class="gh-article-author-name"><a href="/author/david/">David Fraser</a></h4>
+                    <div class="gh-article-meta-content">
+                        <time class="gh-article-meta-date" datetime="2026-11-30">30 Nov 2026</time>
+                            <span class="gh-article-meta-length"><span class="bull">—</span> 5 min read</span>
+                    </div>
+                </div>
+            </div>
+
+            
+        </header>
+
+        <section class="gh-content gh-canvas is-body">
+            <p>Your phone now predicts when you will most likely reach each checkpoint and the finish, with a likely range, and shares that prediction with your followers, the leaderboard and your watch. You can also plan your pace in segments along the course, adjusted for hills.</p><p><em>If you go back to 0.8.0-beta2</em><strong>,</strong> a run with pace segments is predicted at its overall pace range and shows no pace at its checkpoints. Saving it in the run editor there removes its segments.</p><h2 id="predictions">Predictions</h2><ul><li>Predicted times come with the range they should fall in 95 times out of 100, such as “4h30m23 (4h23 to 4h37)” or “10:41:20 AM (10:38 to 10:46)”</li><li>They use your plan, how you have run so far and your rest breaks, and update as you run in every GPS power mode</li><li>Before the start they take your start as planned, and after the finish they stay where your run ended</li><li>Race Details lists each whole kilometre or mile run past the planned distance</li></ul><h2 id="planning-your-pace">Planning Your Pace</h2><ul><li>Plan your pace in segments along the route, with “Adjust my pace for hills” to go slower up and faster down; a run with no route is paced along its planned distance</li><li>Split a segment, merge it with the next, change its paces, or use “Reset to hills”</li><li>Use “Set pace segments” in the run wizard, or “Pace from here” in the checkpoint editor; paces you had already set from a checkpoint become segments by themselves</li><li>If a workout’s section paces and your pace along the route are both set, the run editor asks which to keep</li><li>When you add or remove a route, the pace plan follows the new course</li></ul><h2 id="checkpoints-and-the-finish">Checkpoints and the Finish</h2><ul><li>A checkpoint you have passed shows when you passed it, on the run screen and in Race Details; an estimated time is in italics with “~”, and screen readers say “about”</li><li>A distance you mark with no GPS fix no longer makes the times of checkpoints passed since your previous mark earlier</li><li>“Cancel and continue run” holds through a restart: a run opened again is finished at the line only if 30 minutes have passed since your last cancel, and a cancelled crossing is not offered again</li></ul><h2 id="live-tracking-and-the-leaderboard">Live Tracking and the Leaderboard</h2><ul><li>Followers see where you most probably are now, with a band on the map, and when you should next reach them or the finish, with its range, counting down between updates</li><li>Your prediction is sent every minute, and at once when your run changes or your predicted finish moves by more than 10 seconds</li><li>“Keep my plan private” in the Live Tracking settings shows the public leaderboard an estimate from your positions instead; your followers still see the prediction based on your plan</li><li>A runner on 0.8.0-beta2 or earlier is shown in a race or group run with the leaderboard’s estimate, marked “Board est.”, and has no prediction elsewhere</li><li>The leaderboard shows predicted times with their range and keeps them moving between updates</li><li>On a phone, the leaderboard web page fits the screen or scrolls sideways, and the race selector no longer covers the LivePace name</li><li>The far end of the web page’s prediction slider always gives the arrival at the finish, and links to live.livepace.fit show a preview</li><li>A runner who finishes and starts a new run is followed into the new run</li><li>The Live Tracking map shows the route most of your followed runners are on now, checking again once a runner has been silent for 90 seconds; a race heard of later gets its name once it is fetched</li><li>A runner’s row comes only from the race you follow them in, and distances stay on one line with their unit</li><li>Adding a removed share code again keeps its connection, and a follow you stop no longer reports an error</li><li>While your age band is under 16, nothing of live tracking leaves your phone, and the Track screen says why; changing to under 16 stops sending and following at once</li><li>An Ad-Hoc join of a group run takes the group run’s distance</li></ul><h2 id="the-run-screen-and-your-runs">The Run Screen and Your Runs</h2><ul><li>On a training run with a route, the finish panel’s heading gives the course distance, planned distance and distance to go, and the DISTANCE TRAVELLED tile gives only the distance travelled</li><li>The finish panel shows your live pace beside the plan’s, and Race Details ends with the finish</li><li>The map fills its space as it follows you, your altitude and the route’s heights share one scale, and the pace chart’s figures are larger</li><li>A route fetched for a saved run is saved in full first, so exports and copies include it</li></ul><h2 id="android">Android</h2><ul><li>At the largest font on small phones, the run screen shows checkpoint times, distances and paces whole and always shows the next checkpoint; the finish card, action bar and pace chart adapt to fit</li><li>TalkBack no longer reads a rest break’s times as times of day</li><li>On the Track screen, the route selector scrolls sideways and a runner’s name gets its own line when needed</li><li>The home screen no longer moves its rows under your tap when a run is saved</li><li>If Android resets the app’s encrypted storage and your share’s login cannot be read, LivePace asks you to register a new share</li><li>Deleting a run under the free tier’s limit shows the run it makes room for at once</li><li>A finish not yet sent when LivePace was closed now reaches the leaderboard with its distance once you reopen the app</li></ul><h2 id="iphone">iPhone</h2><ul><li>“On map” in Edit pace segments places a segment’s start on the route</li><li>The distance tile is titled by the kind of run, and the info row gives no distance on a training run with a route</li><li>The run calendar lists its rows by date, and the home screen no longer moves its rows under your tap after a join</li><li>Followers keep a runner’s finish and distance after the runner closes the finished run</li><li>Checkpoint rows keep clear of the List button, and predicted times are shown whole on every iPhone size</li><li>Runs saved, deleted or renamed during the launch check are listed correctly</li><li>Deactivate no longer leaves a run active on the server if you press it as the run is being made active</li><li>Manage routes stays open on a group run you have just created</li><li>After a run with a watch, Export all data, Import and Clear all data can be used again at the time shown</li></ul><h2 id="garmin-watch">Garmin watch</h2><ul><li>Connected Devices offers “Install the watch app” on a watch without the data field, or “Update the watch app” if it is older than 0.8.0-beta2’s; both open its page in the Connect IQ store, as does the setup guide’s button</li></ul><p>With the updated data field on your Garmin watch, and this version on your phone:</p><ul><li>The watch shows your predicted finish and next checkpoint with their ranges, then your finish time; “?” means the phone’s latest prediction is overdue</li><li>The runners you follow are listed nearest first, from their own phones’ predictions</li><li>The watch says “Waiting to start” before a run and “Run finished” after it, and neither when no run is open on the phone</li><li>Data waits on the watch until the phone has it, even if the data field restarts (only after a very long time away is the oldest let go), and data sent twice is taken once</li><li>With “Auto start/stop run with watch activity” on, an activity started more than 10 minutes after a finish starts a new training run; if you start one sooner, or resume the finished run’s activity after 10 minutes, the phone asks what to do</li><li>If your phone app or data field is older, the watch shows no predictions and otherwise works as before</li></ul>
+        </section>
+
+    </article>
+
+
+</main>
+
+
+            <section class="gh-container is-grid gh-outer">
+                <div class="gh-container-inner gh-inner">
+                    <h2 class="gh-container-title">Read more</h2>
+                    <div class="gh-feed">
+                            <article class="gh-card post no-image">
+    <a class="gh-card-link" href="/livepace-0-8-0-beta2-released/">
+        <div class="gh-card-wrapper">
+            <h3 class="gh-card-title is-title">LivePace 0.8.0-beta2 released</h3>
+                    <p class="gh-card-excerpt is-body">LivePace 0.8.0-beta2 Release Notes
+
+The second beta of LivePace 0.8.0. Key changes:
+
+ * The distance of a run on a route is now worked out by following the path you ran, and a race shows the distance you travelled beside its course distance.
+ * On Android a run</p>
+            <footer class="gh-card-meta">
+<!--
+             -->
+                    <span class="gh-card-author">By David Fraser</span>
+                    <time class="gh-card-date" datetime="2026-11-26">26 Nov 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </a>
+</article>
+                            <article class="gh-card post no-image">
+    <a class="gh-card-link" href="/livepace-0-8-0-beta1-released/">
+        <div class="gh-card-wrapper">
+            <h3 class="gh-card-title is-title">LivePace 0.8.0-beta1 released</h3>
+                    <p class="gh-card-excerpt is-body">LivePace 0.8.0-beta1 Release Notes
+
+The first beta of LivePace 0.8.0. The technical details are below, highlights are:
+
+ * A step-by-step run wizard for creating new runs, group runs, etc
+ * Lots of bugfixes and stability improvements
+ * Both Android and iOS apps are now in open beta, available from</p>
+            <footer class="gh-card-meta">
+<!--
+             -->
+                    <span class="gh-card-author">By David Fraser</span>
+                    <time class="gh-card-date" datetime="2026-11-21">21 Nov 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </a>
+</article>
+                            <article class="gh-card post">
+    <a class="gh-card-link" href="/survey-2026-04/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w160/format/webp/2026/04/okinawa-marathon-runners-high-five-volunteers-and-supporters-cropped-64a9c9.jpg 160w, /content/images/size/w320/format/webp/2026/04/okinawa-marathon-runners-high-five-volunteers-and-supporters-cropped-64a9c9.jpg 320w, /content/images/size/w600/format/webp/2026/04/okinawa-marathon-runners-high-five-volunteers-and-supporters-cropped-64a9c9.jpg 600w, /content/images/size/w960/format/webp/2026/04/okinawa-marathon-runners-high-five-volunteers-and-supporters-cropped-64a9c9.jpg 960w, /content/images/size/w1200/format/webp/2026/04/okinawa-marathon-runners-high-five-volunteers-and-supporters-cropped-64a9c9.jpg 1200w, /content/images/size/w2000/format/webp/2026/04/okinawa-marathon-runners-high-five-volunteers-and-supporters-cropped-64a9c9.jpg 2000w"
+                    sizes="320px"
+                    src="/content/images/size/w600/2026/04/okinawa-marathon-runners-high-five-volunteers-and-supporters-cropped-64a9c9.jpg"
+                    alt="Survey for Runners and Supporters"
+                    loading="lazy"
+                >
+            </figure>
+        <div class="gh-card-wrapper">
+            <h3 class="gh-card-title is-title">Survey for Runners and Supporters</h3>
+                    <p class="gh-card-excerpt is-body">We&#39;re keen to find out what both runners and their supporters currently use for tracking runs, how well that works for them, and what could make it better.
+
+Choose the Welcome Runners and Supporters survey below to fill it out.
+
+Welcome Runners and Supporters! | FormbricksPlease complete this survey.</p>
+            <footer class="gh-card-meta">
+<!--
+             -->
+                    <span class="gh-card-author">By David Fraser</span>
+                    <time class="gh-card-date" datetime="2026-04-23">23 Apr 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </a>
+</article>
+                            <article class="gh-card post featured no-image">
+    <a class="gh-card-link" href="/introducing-livepace/">
+        <div class="gh-card-wrapper">
+            <h3 class="gh-card-title is-title">Introducing LivePace</h3>
+                    <p class="gh-card-excerpt is-body">LivePace is a new running pacing app coming out soon for Android and iOS.
+
+I wrote it to help tell my family where and when to meet me when they were supporting me in my first (very slow!) marathon, and it helped me get across the finish time just in</p>
+            <footer class="gh-card-meta">
+<!--
+             -->
+                    <span class="gh-card-author">By David Fraser</span>
+                    <time class="gh-card-date" datetime="2026-02-26">26 Feb 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </a>
+</article>
+                    </div>
+                </div>
+            </section>
+
+    
+    <footer class="gh-footer gh-outer">
+    <div class="gh-footer-inner gh-inner">
+
+        <div class="gh-footer-bar">
+            <span class="gh-footer-logo is-title">
+                    <img src="/content/images/2026/02/ghost-logo-header-3.png" alt="LivePace">
+            </span>
+            <nav class="gh-footer-menu">
+                <ul class="nav">
+    <li class="nav-privacy-policy"><a href="/privacy-policy/">Privacy Policy</a></li>
+    <li class="nav-terms-of-service"><a href="/terms-of-service/">Terms of Service</a></li>
+</ul>
+
+            </nav>
+            <div class="gh-footer-copyright">
+                    Copyright © Inconceivable R and D 2026
+            </div>
+        </div>
+
+
+    </div>
+</footer>    
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/assets/built/source.js?v=26ea89a066"></script>
+
+
+
+</body>
+</html>
+></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/assets/built/source.js?v=26ea89a066"></script>
+
+
+
+</body>
+</html>
