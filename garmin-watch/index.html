@@ -1,35 +1,251 @@
 <!DOCTYPE html>
-<html class="no-js" lang="en">
-  <head>
-    <meta charset="UTF-8" />
+<html lang="en">
+<head>
 
-    <title>404 — Page not found</title>
+    <title>Setting up LivePace on your Garmin watch</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="preload" as="style" href="/assets/built/screen.css?v=26ea89a066">
+    <link rel="preload" as="script" href="/assets/built/source.js?v=26ea89a066">
+    
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-roman.woff2?v=26ea89a066" crossorigin="anonymous">
+<style>
+    @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: optional;
+        src: url(/assets/fonts/inter-roman.woff2?v=26ea89a066) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+</style>
 
-    <meta name="viewport" content="user-scalable=no, width=device-width, initial-scale=1, maximum-scale=1">
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="stylesheet" type="text/css" href="/assets/built/screen.css?v=26ea89a066">
 
-    <link rel="stylesheet" href="/public/ghost.min.css?v=26ea89a066"/>
+    <style>
+        :root {
+            --background-color: #ffffff
+        }
+    </style>
 
-  </head>
-  <body>
-    <main role="main" id="main">
-      <div class="gh-app">
-          <div class="gh-viewport">
-              <div class="gh-view">
-                <section class="error-content error-404 js-error-container">
-                  <section class="error-details">
-                    <section class="error-message">
-                      <h1 class="error-code">404</h1>
-                      <h2 class="error-description">Page not found</h2>
-                      <a class="error-link" href="/">Go to the front page →</a>
-                    </section>
-                  </section>
-                </section>
+    <script>
+        /* The script for calculating the color contrast has been taken from
+        https://gomakethings.com/dynamically-changing-the-text-color-based-on-background-color-contrast-with-vanilla-js/ */
+        var accentColor = getComputedStyle(document.documentElement).getPropertyValue('--background-color');
+        accentColor = accentColor.trim().slice(1);
 
-              </div>
+        if (accentColor.length === 3) {
+            accentColor = accentColor[0] + accentColor[0] + accentColor[1] + accentColor[1] + accentColor[2] + accentColor[2];
+        }
+
+        var r = parseInt(accentColor.substr(0, 2), 16);
+        var g = parseInt(accentColor.substr(2, 2), 16);
+        var b = parseInt(accentColor.substr(4, 2), 16);
+        var yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
+        var textColor = (yiq >= 128) ? 'dark' : 'light';
+
+        document.documentElement.className = `has-${textColor}-text`;
+    </script>
+
+    <link rel="icon" href="/content/images/size/w256h256/2026/02/3d-icon-60x60-1.png" type="image/png">
+    <link rel="canonical" href="https://livepace.fit/garmin-watch/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="LivePace">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Setting up LivePace on your Garmin watch">
+    <meta property="og:description" content="LivePace’s watch app is a data field: a screen you add to your watch’s Run activity. During a run it shows your predicted finish and the time you’re expected at the next checkpoint, each with its likely range, and up to three of the runners you follow,">
+    <meta property="og:url" content="https://livepace.fit/garmin-watch/">
+    <meta property="og:image" content="https://livepace.fit/content/images/2026/02/runners-of-the-indianapolis-mini-marathon-run-through-e7ba9e-1024.jpg">
+    <meta property="article:published_time" content="2026-12-06T18:33:05.000Z">
+    <meta property="article:modified_time" content="2026-12-06T18:33:05.000Z">
+    <meta property="article:publisher" content="https://www.facebook.com/ghost">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Setting up LivePace on your Garmin watch">
+    <meta name="twitter:description" content="LivePace’s watch app is a data field: a screen you add to your watch’s Run activity. During a run it shows your predicted finish and the time you’re expected at the next checkpoint, each with its likely range, and up to three of the runners you follow,">
+    <meta name="twitter:url" content="https://livepace.fit/garmin-watch/">
+    <meta name="twitter:image" content="https://livepace.fit/content/images/2026/02/runners-of-the-indianapolis-mini-marathon-run-through-e7ba9e-1024.jpg">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="David Fraser">
+    <meta name="twitter:site" content="@ghost">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="683">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "LivePace",
+        "url": "/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "/content/images/2026/02/ghost-logo-header-3.png"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "David Fraser",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://www.gravatar.com/avatar/1e2e37e187b18b008b8de9bb59081042?s=250&r=x&d=mp",
+            "width": 250,
+            "height": 250
+        },
+        "url": "/author/david/",
+        "sameAs": []
+    },
+    "headline": "Setting up LivePace on your Garmin watch",
+    "url": "/garmin-watch/",
+    "datePublished": "2026-12-06T18:33:05.000Z",
+    "dateModified": "2026-12-06T18:33:05.000Z",
+    "description": "LivePace’s watch app is a data field: a screen you add to your watch’s Run activity. During a run it shows your predicted finish and the time you’re expected at the next checkpoint, each with its likely range, and up to three of the runners you follow, your supporters or checkpoints, with how far ahead or behind you they are. It gets all of this from the LivePace app on your phone, so the phone needs to be with you, with LivePace running; it can stay in your pocket or backpack.\n\nWhat you need\n\n ",
+    "mainEntityOfPage": "https://livepace.fit/garmin-watch/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 5.130">
+    <link rel="alternate" type="application/rss+xml" title="LivePace" href="https://livepace.fit/rss/">
+    
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="e3f9893ddb014104bd33d8d815" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=26ea89a066"></script><style>:root {--ghost-accent-color: #f0a030;}</style>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=26ea89a066">
+
+</head>
+<body class="page-template page-garmin-watch has-sans-title has-sans-body">
+
+<div class="gh-viewport">
+    
+    <header id="gh-navigation" class="gh-navigation is-middle-logo gh-outer">
+    <div class="gh-navigation-inner gh-inner">
+
+        <div class="gh-navigation-brand">
+            <a class="gh-navigation-logo is-title" href="/">
+                    <img src="/content/images/2026/02/ghost-logo-header-3.png" alt="LivePace">
+            </a>
+            <button class="gh-search gh-icon-button" aria-label="Search this site" data-ghost-search>
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>            <button class="gh-burger gh-icon-button" aria-label="Menu">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"></path></svg>                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"></path></svg>            </button>
+        </div>
+
+        <nav class="gh-navigation-menu">
+            <ul class="nav">
+    <li class="nav-home"><a href="/">Home</a></li>
+    <li class="nav-about"><a href="/about/">About</a></li>
+    <li class="nav-get-livepace"><a href="/install/">Get LivePace</a></li>
+    <li class="nav-leaderboard"><a href="https://live.livepace.fit/">Leaderboard</a></li>
+    <li class="nav-roadmap"><a href="https://roadmap.livepace.fit/roadmap">Roadmap</a></li>
+</ul>
+
+        </nav>
+
+        <div class="gh-navigation-actions">
+                    <button class="gh-search gh-icon-button" aria-label="Search this site" data-ghost-search>
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>        </div>
+
+    </div>
+</header>
+
+    
+
+<main class="gh-main">
+    <article class="gh-article post no-image">
+
+            <header class="gh-article-header gh-canvas">
+                <h1 class="gh-article-title is-title">Setting up LivePace on your Garmin watch</h1>
+                            </header>
+
+        <section class="gh-content gh-canvas is-body">
+            <p>LivePace’s watch app is a data field: a screen you add to your watch’s <em>Run</em> activity. During a run it shows your predicted finish and the time you’re expected at the next checkpoint, each with its likely range, and up to three of the runners you follow, your supporters or checkpoints, with how far ahead or behind you they are. It gets all of this from the LivePace app on your phone, so the phone needs to be with you, with LivePace running; it can stay in your pocket or backpack.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="/content/images/2026/12/garmin-fr965-race-2026-12-05.png" class="kg-image" alt="The LivePace data field during a race: the predicted finish and the next checkpoint with their ranges, then two runners being followed and the water table, with how far ahead or behind each is, and the link to the phone" loading="lazy" width="682" height="913" srcset="/content/images/size/w600/2026/12/garmin-fr965-race-2026-12-05.png 600w, /content/images/2026/12/garmin-fr965-race-2026-12-05.png 682w"><figcaption>LivePace on a Forerunner 965 during a race</figcaption></figure><p><strong>What you need</strong></p><ul><li>A Garmin Forerunner 70, 165, 170, 255, 265, 570 or 965, or one of their Music and S models.</li><li>The LivePace app on your Android phone or iPhone (see <a href="/install/">Get LivePace</a>).</li><li>The Garmin Connect app on the same phone, with your watch paired to it.</li></ul><p><strong>1. Connect your watch to LivePace</strong></p><p>The first time you open LivePace, its welcome screens offer <em>Connect Garmin Watch</em>, which takes you through all of these steps in turn. To do it later, open <em>Connected Devices</em> from the app’s menu, tap <em>Add Device</em>, then <em>Add Garmin Device</em>, and choose your watch. Keep the watch nearby while you do this.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="/content/images/2026/12/android-connect-garmin-2026-12-05.png" class="kg-image" alt="The Connect Garmin Watch step of LivePace’s welcome screens" loading="lazy" width="1080" height="560" srcset="/content/images/size/w600/2026/12/android-connect-garmin-2026-12-05.png 600w, /content/images/size/w1000/2026/12/android-connect-garmin-2026-12-05.png 1000w, /content/images/2026/12/android-connect-garmin-2026-12-05.png 1080w" sizes="(min-width: 720px) 720px"><figcaption>Connecting a watch in the welcome screens</figcaption></figure><p><strong>2. Install the LivePace data field</strong></p><p>Install LivePace from its <a href="https://apps.garmin.com/apps/6a9db674-0562-402d-9d7f-bba3e24a51a5?ref=livepace.fit">Connect IQ Store listing</a>. The phone app opens the listing for you: from the welcome screens’ <em>Open in the Connect IQ store</em>, or from <em>Install the watch app</em> beside your watch in <em>Connected Devices</em>. Garmin Connect then sends the data field to your watch. When a newer version is needed, <em>Connected Devices</em> offers <em>Update the watch app</em> in the same place.</p><p><strong>3. Add the data field to your Run activity</strong></p><p>On the watch, open the settings of the <em>Run</em> activity (or <em>Trail Run</em> or <em>Ultra Run</em>) and go to its <em>Data Screens</em>. Edit a screen, or add a new one, choose a field, and pick <em>LivePace</em> from the Connect IQ fields. LivePace uses a single field, so give it a large one, or a screen of its own, so that its lines are easy to read. On most watches the path is <em>Activities &amp; Apps &gt; Run &gt; Run Settings &gt; Data Screens</em>; the exact names vary a little between models, and you can also change the data screens in Garmin Connect under your watch’s activity settings.</p><p><strong>4. Check it’s working</strong></p><p>Start a run on your watch and go to the LivePace screen. In the welcome screens, LivePace tells you when it is receiving data from your watch, and you can then discard the test run. The bottom line of the field shows the link to your phone: <em>good</em> while updates are arriving.</p><p><strong>Starting and stopping runs from your watch</strong></p><p>With this choice on, when your watch starts, pauses or ends an activity, LivePace does the same to your run on the phone. The welcome screens offer it as <em>Start and stop runs from my watch</em>, already switched on; in <em>Connected Devices</em> it is <em>Auto start/stop run with watch activity</em>, where you can turn it on or off at any time.</p><p><strong>Notifications on your watch (Android)</strong></p><p>If your phone can’t record a run, for example because LivePace has been closed, it warns you before the start. To see that warning on your watch, allow notifications from LivePace in Garmin Connect’s notification settings for your watch (<em>Smart Notifications</em>), and keep LivePace’s notifications allowed in your phone’s settings.</p>
+        </section>
+
+    </article>
+</main>
+
+
+    
+    <footer class="gh-footer gh-outer">
+    <div class="gh-footer-inner gh-inner">
+
+        <div class="gh-footer-bar">
+            <span class="gh-footer-logo is-title">
+                    <img src="/content/images/2026/02/ghost-logo-header-3.png" alt="LivePace">
+            </span>
+            <nav class="gh-footer-menu">
+                <ul class="nav">
+    <li class="nav-privacy-policy"><a href="/privacy-policy/">Privacy Policy</a></li>
+    <li class="nav-terms-of-service"><a href="/terms-of-service/">Terms of Service</a></li>
+</ul>
+
+            </nav>
+            <div class="gh-footer-copyright">
+                    Copyright © Inconceivable R and D 2026
+            </div>
+        </div>
+
+
+    </div>
+</footer>    
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/assets/built/source.js?v=26ea89a066"></script>
+
+
+
+</body>
+</html>
           </div>
-      </div>
-    </main>
-  </body>
+        </div>
+    </div>
+</div>
+<script src="/assets/built/source.js?v=26ea89a066"></script>
+
+
+
+</body>
 </html>
