@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <title>Feedback and Suggestions</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="preload" as="style" href="/assets/built/screen.css?v=26ea89a066">
+    <link rel="preload" as="script" href="/assets/built/source.js?v=26ea89a066">
+    
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-roman.woff2?v=26ea89a066" crossorigin="anonymous">
+<style>
+    @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: optional;
+        src: url(/assets/fonts/inter-roman.woff2?v=26ea89a066) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+</style>
+
+    <link rel="stylesheet" type="text/css" href="/assets/built/screen.css?v=26ea89a066">
+
+    <style>
+        :root {
+            --background-color: #ffffff
+        }
+    </style>
+
+    <script>
+        /* The script for calculating the color contrast has been taken from
+        https://gomakethings.com/dynamically-changing-the-text-color-based-on-background-color-contrast-with-vanilla-js/ */
+        var accentColor = getComputedStyle(document.documentElement).getPropertyValue('--background-color');
+        accentColor = accentColor.trim().slice(1);
+
+        if (accentColor.length === 3) {
+            accentColor = accentColor[0] + accentColor[0] + accentColor[1] + accentColor[1] + accentColor[2] + accentColor[2];
+        }
+
+        var r = parseInt(accentColor.substr(0, 2), 16);
+        var g = parseInt(accentColor.substr(2, 2), 16);
+        var b = parseInt(accentColor.substr(4, 2), 16);
+        var yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
+        var textColor = (yiq >= 128) ? 'dark' : 'light';
+
+        document.documentElement.className = `has-${textColor}-text`;
+    </script>
+
+    <link rel="icon" href="/content/images/size/w256h256/2026/12/ghost-publication-icon.png" type="image/png">
+    <link rel="canonical" href="https://livepace.fit/feedback-and-suggestions/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="LivePace">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Feedback and Suggestions">
+    <meta property="og:description" content="You can give Feedback on how you&#x27;re finding LivePace, suggestions for improvements, and bug reports in multiple ways:
+
+Feedback Menu
+From the Feedback menu in the Android and iOS apps and on the web Leaderboard (in all cases, it&#x27;s the standard top-right three-dot menu). On phones, this also allows you">
+    <meta property="og:url" content="https://livepace.fit/feedback-and-suggestions/">
+    <meta property="og:image" content="https://livepace.fit/content/images/2026/02/runners-of-the-indianapolis-mini-marathon-run-through-e7ba9e-1024.jpg">
+    <meta property="article:published_time" content="2026-12-08T05:44:46.000Z">
+    <meta property="article:modified_time" content="2026-12-08T05:44:46.000Z">
+    <meta property="article:publisher" content="https://www.facebook.com/ghost">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Feedback and Suggestions">
+    <meta name="twitter:description" content="You can give Feedback on how you&#x27;re finding LivePace, suggestions for improvements, and bug reports in multiple ways:
+
+Feedback Menu
+From the Feedback menu in the Android and iOS apps and on the web Leaderboard (in all cases, it&#x27;s the standard top-right three-dot menu). On phones, this also allows you">
+    <meta name="twitter:url" content="https://livepace.fit/feedback-and-suggestions/">
+    <meta name="twitter:image" content="https://livepace.fit/content/images/2026/02/runners-of-the-indianapolis-mini-marathon-run-through-e7ba9e-1024.jpg">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="David Fraser">
+    <meta name="twitter:site" content="@ghost">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="683">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "LivePace",
+        "url": "/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "/content/images/2026/12/ghost-publication-logo.png"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "David Fraser",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://www.gravatar.com/avatar/1e2e37e187b18b008b8de9bb59081042?s=250&r=x&d=mp",
+            "width": 250,
+            "height": 250
+        },
+        "url": "/author/david/",
+        "sameAs": []
+    },
+    "headline": "Feedback and Suggestions",
+    "url": "/feedback-and-suggestions/",
+    "datePublished": "2026-12-08T05:44:46.000Z",
+    "dateModified": "2026-12-08T05:44:46.000Z",
+    "description": "You can give Feedback on how you&#x27;re finding LivePace, suggestions for improvements, and bug reports in multiple ways:\n\nFeedback Menu\nFrom the Feedback menu in the Android and iOS apps and on the web Leaderboard (in all cases, it&#x27;s the standard top-right three-dot menu). On phones, this also allows you to include run data and log messages if that&#x27;s relevant.\n\niOS/Android Feedback and Reviews\nYou can give feedback on the Apple App Store or the Google Play Store\n\nIf you&#x27;re testing LivePace from Tes",
+    "mainEntityOfPage": "https://livepace.fit/feedback-and-suggestions/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 5.130">
+    <link rel="alternate" type="application/rss+xml" title="LivePace" href="https://livepace.fit/rss/">
+    
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="e3f9893ddb014104bd33d8d815" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=26ea89a066"></script><style>:root {--ghost-accent-color: #DE9121;}</style>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=26ea89a066">
+
+</head>
+<body class="post-template has-sans-title has-sans-body">
+
+<div class="gh-viewport">
+    
+    <header id="gh-navigation" class="gh-navigation is-left-logo gh-outer">
+    <div class="gh-navigation-inner gh-inner">
+
+        <div class="gh-navigation-brand">
+            <a class="gh-navigation-logo is-title" href="/">
+                    <img src="/content/images/2026/12/ghost-publication-logo.png" alt="LivePace">
+            </a>
+            <button class="gh-search gh-icon-button" aria-label="Search this site" data-ghost-search>
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>            <button class="gh-burger gh-icon-button" aria-label="Menu">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"></path></svg>                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"></path></svg>            </button>
+        </div>
+
+        <nav class="gh-navigation-menu">
+            <ul class="nav">
+    <li class="nav-home"><a href="/">Home</a></li>
+    <li class="nav-about"><a href="/about/">About</a></li>
+    <li class="nav-get-livepace"><a href="/install/">Get LivePace</a></li>
+    <li class="nav-leaderboard"><a href="https://live.livepace.fit/">Leaderboard</a></li>
+    <li class="nav-roadmap"><a href="https://roadmap.livepace.fit/roadmap">Roadmap</a></li>
+</ul>
+
+        </nav>
+
+        <div class="gh-navigation-actions">
+                    <button class="gh-search gh-icon-button" aria-label="Search this site" data-ghost-search>
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>        </div>
+
+    </div>
+</header>
+
+    
+
+<main class="gh-main">
+
+    <article class="gh-article post featured no-image">
+
+        <header class="gh-article-header gh-canvas">
+
+            <span>
+            </span>
+            <h1 class="gh-article-title is-title">Feedback and Suggestions</h1>
+
+            <div class="gh-article-meta">
+                <div class="gh-article-author-image instapaper_ignore">
+                            <a href="/author/david/">
+                                <img class="author-profile-image" src="https://www.gravatar.com/avatar/1e2e37e187b18b008b8de9bb59081042?s&#x3D;250&amp;r&#x3D;x&amp;d&#x3D;mp" alt="David Fraser">
+                            </a>
+                </div>
+                <div class="gh-article-meta-wrapper">
+                    <h4 class="gh-article-author-name"><a href="/author/david/">David Fraser</a></h4>
+                    <div class="gh-article-meta-content">
+                        <time class="gh-article-meta-date" datetime="2026-12-08">08 Dec 2026</time>
+                            <span class="gh-article-meta-length"><span class="bull">—</span> 1 min read</span>
+                    </div>
+                </div>
+            </div>
+
+            
+        </header>
+
+        <section class="gh-content gh-canvas is-body">
+            <p>You can give Feedback on how you're finding LivePace, suggestions for improvements, and bug reports in multiple ways:</p><p><strong>Feedback Menu</strong><br>From the <em>Feedback</em> menu in the Android and iOS apps and on the web Leaderboard (in all cases, it's the standard top-right three-dot menu). On phones, this also allows you to include run data and log messages if that's relevant.</p><p><strong>iOS/Android Feedback and Reviews</strong><br>You can give feedback on the Apple App Store or the Google Play Store</p><p>If you're testing LivePace from TestFlight on an iPhone, you can also take screenshots and give feedback there.</p><p><strong>Roadmap and Feature Suggestions</strong></p><figure class="kg-card kg-image-card"><img src="/content/images/2026/12/fider-logo.png" class="kg-image" alt="" loading="lazy" width="635" height="160" srcset="/content/images/size/w600/2026/12/fider-logo.png 600w, /content/images/2026/12/fider-logo.png 635w"></figure><p>You can contribute or vote on feature suggestions in our <a href="https://roadmap.livepace.fit/?ref=livepace.fit" rel="noreferrer">Roadmap system</a> (powered by <a href="https://www.fider.io/?ref=livepace.fit">Fider</a>)</p><p>This will also show what features have been scheduled in due course</p>
+        </section>
+
+    </article>
+
+
+</main>
+
+
+            <section class="gh-container is-grid gh-outer">
+                <div class="gh-container-inner gh-inner">
+                    <h2 class="gh-container-title">Read more</h2>
+                    <div class="gh-feed">
+                            <article class="gh-card post no-image">
+    <a class="gh-card-link" href="/livepace-0-9-0-beta1-released/">
+        <div class="gh-card-wrapper">
+            <h3 class="gh-card-title is-title">LivePace 0.9.0-beta1 released</h3>
+                    <p class="gh-card-excerpt is-body">LivePace 0.9.0-beta1: LivePace Accounts
+
+Live Tracking and following now go through a LivePace account in place of share codes: you create one in the app, people ask to follow you, and you choose who does. The free tier now has room for 50 training runs, and the Garmin</p>
+            <footer class="gh-card-meta">
+<!--
+             -->
+                    <span class="gh-card-author">By David Fraser</span>
+                    <time class="gh-card-date" datetime="2026-12-07">07 Dec 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </a>
+</article>
+                            <article class="gh-card post no-image">
+    <a class="gh-card-link" href="/livepace-0-8-0-beta4-released/">
+        <div class="gh-card-wrapper">
+            <h3 class="gh-card-title is-title">LivePace 0.8.0-beta4 released</h3>
+                    <p class="gh-card-excerpt is-body">LivePace 0.8.0-beta4: Feedback, and a Truer Distance With Your Watch
+
+You can now send us feedback from inside the app, with your run data and logs if you want us to look at an issue. With a phone and a Garmin watch together, a run with no route</p>
+            <footer class="gh-card-meta">
+<!--
+             -->
+                    <span class="gh-card-author">By David Fraser</span>
+                    <time class="gh-card-date" datetime="2026-12-03">03 Dec 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </a>
+</article>
+                            <article class="gh-card post no-image">
+    <a class="gh-card-link" href="/livepace-0-8-0-beta3-released/">
+        <div class="gh-card-wrapper">
+            <h3 class="gh-card-title is-title">LivePace 0.8.0-beta3 released</h3>
+                    <p class="gh-card-excerpt is-body">LivePace 0.8.0-beta3: One Prediction, With Its Range
+
+Your phone now predicts when you will most likely reach each checkpoint and the finish, with a likely range, and shares that prediction with your followers, the leaderboard and your watch. You can also plan your pace in segments along the</p>
+            <footer class="gh-card-meta">
+<!--
+             -->
+                    <span class="gh-card-author">By David Fraser</span>
+                    <time class="gh-card-date" datetime="2026-11-30">30 Nov 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </a>
+</article>
+                            <article class="gh-card post no-image">
+    <a class="gh-card-link" href="/livepace-0-8-0-beta2-released/">
+        <div class="gh-card-wrapper">
+            <h3 class="gh-card-title is-title">LivePace 0.8.0-beta2 released</h3>
+                    <p class="gh-card-excerpt is-body">LivePace 0.8.0-beta2: Distance That Follows Your Path
+
+On a route, your course distance now follows the path you ran, and a race also shows the distance you travelled. Live tracking always shows the run you are on, and on Android your run goes on in full after you</p>
+            <footer class="gh-card-meta">
+<!--
+             -->
+                    <span class="gh-card-author">By David Fraser</span>
+                    <time class="gh-card-date" datetime="2026-11-26">26 Nov 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </a>
+</article>
+                    </div>
+                </div>
+            </section>
+
+    
+    <footer class="gh-footer gh-outer">
+    <div class="gh-footer-inner gh-inner">
+
+        <div class="gh-footer-bar">
+            <span class="gh-footer-logo is-title">
+                    <img src="/content/images/2026/12/ghost-publication-logo.png" alt="LivePace">
+            </span>
+            <nav class="gh-footer-menu">
+                <ul class="nav">
+    <li class="nav-version-updates"><a href="/tag/version-update/">Version Updates</a></li>
+    <li class="nav-privacy-policy"><a href="/privacy-policy/">Privacy Policy</a></li>
+    <li class="nav-terms-of-service"><a href="/terms-of-service/">Terms of Service</a></li>
+</ul>
+
+            </nav>
+            <div class="gh-footer-copyright">
+                    Copyright © Inconceivable R and D 2026
+            </div>
+        </div>
+
+
+    </div>
+</footer>    
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/assets/built/source.js?v=26ea89a066"></script>
+
+
+
+</body>
+</html>
+ource.js?v=26ea89a066"></script>
+
+
+
+</body>
+</html>
